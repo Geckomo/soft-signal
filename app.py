@@ -379,7 +379,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = urlparse(self.path).path
-        if path == "/health":
+        if path in ("/", "/health"):
             return self.send_json(200, {"ok": True, "service": "soft-signal-backend-mvp"})
         user_id = self.auth_user()
         if not user_id:
