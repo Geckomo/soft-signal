@@ -1196,7 +1196,7 @@ body.dark .msg.them{background:#40315e}
     $('screen-notifications').classList.add('active');
     document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
   });
-  const BACKEND_URL='http://localhost:8765';
+  const BACKEND_URL='https://soft-signal-backend.onrender.com';
   let backendToken=null;
   async function backend(path,method='GET',body=null){
     const res=await fetch(BACKEND_URL+path,{method,headers:{'Content-Type':'application/json',...(backendToken?{Authorization:'Bearer '+backendToken}:{})},body:body?JSON.stringify(body):null});
